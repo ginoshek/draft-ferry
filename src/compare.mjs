@@ -55,3 +55,10 @@ export function compare(schema, examples) {
   const { evaluate, ...report } = prepare(schema);
   return { ...report, rows: examples.map(evaluate) };
 }
+
+export function recheck(candidate, values) {
+  const errors = [];
+  const validate = make(Ajv2020, candidate, 'repair', errors);
+  if (!validate) return null;
+  return values.map(ex => validate(ex));
+}
