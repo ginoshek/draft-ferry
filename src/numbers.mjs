@@ -1,10 +1,12 @@
+import { significant } from './order.mjs';
+
 export function decimal(text) {
   const [base, e = '0'] = text.toLowerCase().split('e');
   const sign = base.startsWith('-') ? '-' : '';
   const [units, fraction = ''] = base.replace('-', '').split('.');
   const digits = (units + fraction).replace(/^0+/, '');
   if (!digits) return '0';
-  const core = digits.replace(/0+$/, '');
+  const core = significant(digits);
   const power = Number(e) - fraction.length + (digits.length - core.length);
   return sign + core + 'e' + power;
 }

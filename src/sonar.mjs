@@ -1,17 +1,11 @@
-import { execFileSync } from 'node:child_process';
-import { fileURLToPath } from 'node:url';
+import { git } from './source.mjs';
 import { assessGate } from './gate.mjs';
-
-const repo = fileURLToPath(new URL('../', import.meta.url));
-const git = (...args) => execFileSync('git', args, {
-  cwd: repo, encoding: 'utf8', timeout: 5000, stdio: ['ignore','pipe','pipe']
-}).trim();
 
 export function checkout() {
   try {
     const revision = git('rev-parse','HEAD');
     const main = git('branch','--show-current') === 'main';
-    const pending = git('status','--porcelain','--','src','test','package.json','package-lock.json');
+    const pending = git('status','--porcelain','--','src','test','scripts','package.json','package-lock.json');
     return { revision, clean: main && !pending };
   } catch {
     return { revision: null, clean: false };

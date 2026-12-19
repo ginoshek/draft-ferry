@@ -1,3 +1,4 @@
+import { codeUnitOrder } from './order.mjs';
 import { canonical } from './canonical.mjs';
 
 function arrayProbes(value, add) {
@@ -16,7 +17,7 @@ function objectProbes(value, schema, add) {
   const partners = Object.entries(schema?.dependencies ?? {})
     .filter(([key, deps]) => Object.hasOwn(value, key) && Array.isArray(deps))
     .flatMap(([, deps]) => deps);
-  const keys = [...new Set([...partners, ...required, ...Object.keys(value).sort()])]
+  const keys = [...new Set([...partners, ...required, ...Object.keys(value).sort(codeUnitOrder)])]
     .filter(key => typeof key === 'string' && Object.hasOwn(value, key)).slice(0, 4);
   for (const key of keys) {
     const copy = { ...value };

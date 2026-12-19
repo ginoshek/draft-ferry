@@ -1,3 +1,5 @@
+import { codeUnitOrder } from './order.mjs';
+
 export function canonical(v) {
   if (typeof v === 'number' && !Number.isFinite(v)) {
     throw new TypeError('Invalid number');
@@ -9,7 +11,7 @@ export function canonical(v) {
     return '[' + v.map(canonical).join(',') + ']';
   }
   if (typeof v === 'object') {
-    return '{' + Object.keys(v).sort().map(k => JSON.stringify(k) + ':' + canonical(v[k])).join(',') + '}';
+    return '{' + Object.keys(v).sort(codeUnitOrder).map(k => JSON.stringify(k) + ':' + canonical(v[k])).join(',') + '}';
   }
   throw new TypeError('Unsupported type');
 }

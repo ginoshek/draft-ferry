@@ -37,13 +37,13 @@ async function fixture(t) {
     rmSync(out,{ recursive: true, force: true });
   });
   const endpoint = 'http://127.0.0.1:' + server.address().port + '/v1';
-  const args = ['--out',out,'--model','unit','--endpoint',endpoint,'--sample',sample];
+  const args = ['--run','fixture','--model','unit','--endpoint',endpoint,'--sample',sample];
   return { args, requests, out };
 }
 
 test('an isolated provider fixture exercises the real runner and a second invocation', async t => {
   const { args, requests, out } = await fixture(t);
-  const config = argumentsFor([...args,'--limit','6','--extend']);
+  const config = { ...argumentsFor([...args,'--limit','6','--extend']), out };
   const first = await execute(config,finish);
   assert.equal(first.newResults,6);
   assert.ok(first.pending > 0);
@@ -62,8 +62,8 @@ test('an isolated provider fixture exercises the real runner and a second invoca
 });
 
 test('a fully examined group still needs a real gate', async t => {
-  const { args } = await fixture(t);
-  const result = await execute(argumentsFor(args),finish);
+  const { args, out } = await fixture(t);
+  const result = await execute({ ...argumentsFor(args), out },finish);
   assert.equal(result.pending,0);
   assert.equal(result.newResults,5);
   assert.equal(result.gate.pass,false);
@@ -71,7 +71,7 @@ test('a fully examined group still needs a real gate', async t => {
 });
 
 test('reject ambiguous input or invalid limits', () => {
-  const args = ['--out','test','--model','demo','--endpoint','loopback','--sample',sample];
+  const args = ['--run','test','--model','demo','--endpoint','loopback','--sample',sample];
   assert.throws(() => argumentsFor([]));
   for (const tail of [['--store','tmp'],['--minutes','0'],['--limit','-1'],['--limit','0.3']]) {
     assert.throws(() => argumentsFor([...args,...tail]));

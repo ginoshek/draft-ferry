@@ -2,24 +2,25 @@ import { once } from 'node:events';
 import assert from 'node:assert/strict';
 import { spawn } from 'node:child_process';
 import { existsSync, mkdirSync, readFileSync, watch } from 'node:fs';
-import { join, resolve } from 'node:path';
+import { join } from 'node:path';
+import { workspace } from '../src/workspace.mjs';
 import { parseArgs } from 'node:util';
 import { verifyEvents } from '../src/receipt.mjs';
 import { digest, load, writeAtomic } from '../src/files.mjs';
 
 const { values } = parseArgs({ options: {
-  out: { type: 'string' }, endpoint: { type: 'string' },
+  run: { type: 'string' }, endpoint: { type: 'string' },
   model: { type: 'string' }, replay: { type: 'boolean',default:false }
 } });
-const out = resolve(values.out);
-if (existsSync(out)) throw new Error('Choose a new directory for the interruption exercise');
+const out = workspace(values.run);
+if (existsSync(out)) throw new Error('Choose a new run name for the interruption exercise');
 mkdirSync(out,{ recursive:true,mode:0o700 });
 const file = join(out,'events.jsonl');
 const fixture = values.replay ? await (await import('./replay.mjs')).start() : null;
 const mode = values.replay ? 'REPLAY' : 'LIVE';
 const endpoint = fixture?.endpoint ?? values.endpoint;
 const model = fixture?.model ?? values.model;
-const args = ['src/night.mjs','--out',out,'--sample','examples/coordinates.json',
+const args = ['src/night.mjs','--run',values.run,'--sample','examples/coordinates.json',
   '--limit','1','--endpoint',endpoint,'--model',model];
 const output = [];
 function show(stage, facts) {
