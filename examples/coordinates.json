@@ -1,0 +1,63 @@
+{
+  "schema": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "title": "Map point",
+    "type": "array",
+    "items": [
+      {
+        "type": "number",
+        "minimum": -180,
+        "maximum": 180
+      },
+      {
+        "type": "number",
+        "minimum": -90,
+        "maximum": 90
+      }
+    ],
+    "minItems": 2,
+    "additionalItems": false
+  },
+  "examples": [
+    {
+      "name": "origin",
+      "value": [
+        0,
+        0
+      ],
+      "expected": true
+    },
+    {
+      "name": "western edge",
+      "value": [
+        -180,
+        32
+      ],
+      "expected": true
+    },
+    {
+      "name": "extra altitude",
+      "value": [
+        0,
+        0,
+        5
+      ],
+      "expected": false
+    },
+    {
+      "name": "out of bounds",
+      "value": [
+        40,
+        110
+      ],
+      "expected": false
+    },
+    {
+      "name": "missing latitude",
+      "value": [
+        50
+      ],
+      "expected": false
+    }
+  ]
+}
