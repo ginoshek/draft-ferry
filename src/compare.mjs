@@ -17,12 +17,12 @@ function make(Validator, schema, label, errors) {
     if (fn.$async) throw new Error('Async schemas are out of scope');
     return fn;
   } catch (error) {
-  errors.push(label + ': ' + error.message.slice(0, 130));
-  return null;
+    errors.push(label + ': ' + error.message.slice(0, 130));
+    return null;
   }
 }
 
-export function compare(schema, examples) {
+export function prepare(schema) {
   const {candidate, changes, risks} = migrate(schema);
   const naiveSchema = typeof schema === "boolean" ? schema : {...schema, $schema: TARGET};
   const errors = [];
@@ -31,13 +31,27 @@ export function compare(schema, examples) {
   const naiveFn = make(Ajv2020, naiveSchema, 'naive', errors);
   const candidateFn = make(Ajv2020, candidate, 'candidate', errors);
 
-  const rows = examples.map(ex => ({
+  function execute(fn, value, label) {
+    if (!fn) return null;
+    try {
+      return fn(value);
+    } catch (error) {
+      errors.push(label + ' at runtime: ' + error.message.slice(0, 130));
+      return null;
+    }
+  }
+
+  const evaluate = ex => ({
     name: ex.name,
     expected: ex.expected ?? null,
-    old: originalFn ? originalFn(ex.value) : null,
-    naive: naiveFn ? naiveFn(ex.value) : null,
-    candidate: candidateFn ? candidateFn(ex.value) : null
-  }));
+    old: execute(originalFn, ex.value, 'original'),
+    naive: execute(naiveFn, ex.value, 'naive'),
+    candidate: execute(candidateFn, ex.value, 'candidate')
+  });
+  return {candidate, changes, risks, errors, evaluate};
+}
 
-  return {candidate, changes, risks, errors, rows};
+export function compare(schema, examples) {
+  const { evaluate, ...report } = prepare(schema);
+  return { ...report, rows: examples.map(evaluate) };
 }
