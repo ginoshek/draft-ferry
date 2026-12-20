@@ -1,0 +1,204 @@
+{
+  "scope": "Draft Ferry. One local interruption exercise on the coordinate example. All times UTC.",
+  "live": {
+    "mode": "LIVE",
+    "planned_jobs": 5,
+    "selected_jobs": 1,
+    "pending_jobs": 4,
+    "timeline": [
+      {
+        "utc": "2026-12-19T17:56:40.930Z",
+        "observation": "Live exercise started",
+        "source": "live_controller",
+        "line": 1
+      },
+      {
+        "utc": "2026-12-19T17:56:43.737Z",
+        "observation": "Saved input, pick and measure. Next step was review.",
+        "source": "worker",
+        "line": 14
+      },
+      {
+        "utc": "2026-12-19T17:56:43.746Z",
+        "observation": "Second request started during review",
+        "source": "worker",
+        "line": 16
+      },
+      {
+        "utc": "2026-12-19T17:56:43.894Z",
+        "observation": "Controller observed SIGKILL with zero commits",
+        "source": "live_controller",
+        "line": 3
+      },
+      {
+        "utc": "2026-12-19T17:56:44.592Z",
+        "observation": "Loaded the same checkpoint digest for review",
+        "source": "worker",
+        "line": 18
+      },
+      {
+        "utc": "2026-12-19T17:56:44.625Z",
+        "observation": "Retried the review request with the same digest",
+        "source": "worker",
+        "line": 21
+      },
+      {
+        "utc": "2026-12-19T17:56:45.291Z",
+        "observation": "Retry received HTTP 200 headers",
+        "source": "worker",
+        "line": 22
+      },
+      {
+        "utc": "2026-12-19T17:56:45.367Z",
+        "observation": "Final checkpoint recorded",
+        "source": "worker",
+        "line": 33
+      },
+      {
+        "utc": "2026-12-19T17:56:45.380Z",
+        "observation": "One result committed",
+        "source": "worker",
+        "line": 35
+      },
+      {
+        "utc": "2026-12-19T17:56:46.047Z",
+        "observation": "Third launch started",
+        "source": "sessions",
+        "line": 4
+      },
+      {
+        "utc": "2026-12-19T17:56:46.051Z",
+        "observation": "One result reused, four jobs still pending",
+        "source": "sessions",
+        "line": 5
+      },
+      {
+        "utc": "2026-12-19T17:56:46.107Z",
+        "observation": "Controller confirmed the event digest was unchanged",
+        "source": "live_controller",
+        "line": 6
+      }
+    ],
+    "launches": [
+      {
+        "start_utc": "2026-12-19T17:56:41.588Z",
+        "step_starts": [
+          "input",
+          "pick",
+          "measure",
+          "review"
+        ],
+        "requests": 2,
+        "response_headers": 1,
+        "commits": 0,
+        "reused": 0
+      },
+      {
+        "start_utc": "2026-12-19T17:56:44.553Z",
+        "step_starts": [
+          "review",
+          "verify",
+          "final"
+        ],
+        "requests": 1,
+        "response_headers": 1,
+        "commits": 1,
+        "reused": 0
+      },
+      {
+        "start_utc": "2026-12-19T17:56:46.047Z",
+        "step_starts": [],
+        "requests": 0,
+        "response_headers": 0,
+        "commits": 0,
+        "reused": 1
+      }
+    ],
+    "ms_after_observed_termination": {
+      "restore_event": 698,
+      "result_commit": 1486
+    },
+    "checkpoint": {
+      "completed": [
+        "input",
+        "pick",
+        "measure"
+      ],
+      "resume_at": [
+        "review"
+      ],
+      "saved_sha256": "75fb2e88cf31f2f8e638c0d8536df7fdf30456a488a492a61dbec39883aeba09",
+      "restored_sha256": "75fb2e88cf31f2f8e638c0d8536df7fdf30456a488a492a61dbec39883aeba09",
+      "intermediate_bytes_retained": false,
+      "final_sha256_verified": "ec34feae2e27e3026ac1c62281e949243c0189d190b126cde4fa70ce5dca983f"
+    },
+    "review": {
+      "first_request_digest": "7f6030ffa406256aa5a0be6b70c3ab7b0fc8f7c2e3a73cf5d32aebd9256b93bd",
+      "retry_request_digest": "7f6030ffa406256aa5a0be6b70c3ab7b0fc8f7c2e3a73cf5d32aebd9256b93bd",
+      "headers_before_termination": false,
+      "retry_http_status": 200
+    },
+    "result": {
+      "local_commits": 1,
+      "result_sha256_verified": "ee4057c9247c9d5b296973fd65016fd569c359412a9b83ca06c280f4dd045849",
+      "approved": false
+    },
+    "repeat": {
+      "reused": 1,
+      "new_results": 0,
+      "additional_requests": 0,
+      "event_array_sha256": "1583bd0f79496a0c3a8b0c1ef303ec77c67e495d8e14c21cc8adeca4b1613ea0"
+    },
+    "controller_lines": [
+      {
+        "line": 2,
+        "text": "{\"at\":\"2026-12-19T17:56:43.763Z\",\"mode\":\"LIVE\",\"stage\":\"review in flight\",\"done\":[\"input\",\"pick\",\"measure\"],\"sha256\":\"75fb2e88cf31f2f8e638c0d8536df7fdf30456a488a492a61dbec39883aeba09\",\"requests\":2}"
+      },
+      {
+        "line": 3,
+        "text": "{\"at\":\"2026-12-19T17:56:43.894Z\",\"mode\":\"LIVE\",\"stage\":\"worker terminated\",\"signal\":\"SIGKILL\",\"commits\":0}"
+      },
+      {
+        "line": 4,
+        "text": "{\"at\":\"2026-12-19T17:56:43.894Z\",\"mode\":\"LIVE\",\"stage\":\"restarting\",\"next\":[\"review\"],\"sha256\":\"75fb2e88cf31f2f8e638c0d8536df7fdf30456a488a492a61dbec39883aeba09\"}"
+      },
+      {
+        "line": 5,
+        "text": "{\"at\":\"2026-12-19T17:56:45.441Z\",\"mode\":\"LIVE\",\"stage\":\"restored\",\"restored\":true,\"commits\":1,\"starts\":{\"pick\":1,\"measure\":1,\"review\":2,\"verify\":1},\"requests\":3}"
+      },
+      {
+        "line": 6,
+        "text": "{\"at\":\"2026-12-19T17:56:46.107Z\",\"mode\":\"LIVE\",\"stage\":\"repeat\",\"reused\":1,\"additionalRequests\":0,\"events\":\"1583bd0f79496a0c3a8b0c1ef303ec77c67e495d8e14c21cc8adeca4b1613ea0\"}"
+      }
+    ]
+  },
+  "replay": {
+    "mode": "REPLAY",
+    "start_utc": "2026-12-19T17:56:46.149Z",
+    "end_utc": "2026-12-19T17:56:48.563Z",
+    "local_commits": 1,
+    "third_launch_reused": 1,
+    "scope": "Separate controller log for the offline replay. Excluded from live measurements."
+  },
+  "source_sha256": {
+    "live_controller": "7f844ca36e3fb9f9ff706b5baca758fb862d6f3512a584d3477de886de6b715a",
+    "replay_controller": "132bcb0421c8b5cf93bcc4c72136d9c6e2cff77232f603da0aa06e40c749211a",
+    "archived_check": "31adc401f029157a35f2dab5992507b5511ff890bb7680816c226bf85643aae5",
+    "worker": "2628ceceeb51c5d2352f53ebecab90a5cd97556fec253e8a943efd57b4644659",
+    "sessions": "732aa54c2cde6d61d1575510f1756ee3ef43d8b6e6ba8201c1ab5579c455cc03",
+    "final_checkpoint": "edc884fef2037c90283179ca3cbbf0d33f9ee1f81b481f2f83fb0a6a89c45012",
+    "result_envelope": "8faaf5e00a56593b98b9ef0f58c0c7edb777e12b39a3e9ecb2d6ac1bd615dbea",
+    "demonstration_script": "2bd119452ecefb47bc1eae6956d9f68eb8ff6b4d552edb58149a4b638872ef34"
+  },
+  "digest_notes": [
+    "Source digests cover complete file bytes, including line endings. Line numbers start at one.",
+    "The controller hashes the compact JSON array of parsed events. The worker file digest uses the original JSON lines.",
+    "Result and final checkpoint digests use the compact JSON values. The interrupted checkpoint survives only as a recorded digest."
+  ],
+  "limits": [
+    "The script targets one job and requests SIGKILL on the worker only. The controller records the signal.",
+    "One local result commit was observed. Three request starts do not establish how many requests the model server completed.",
+    "The third launch reused the result. The controller compared the event array before and after that launch.",
+    "No disk failure, independent OS trace, release approval or six-hour run is established by this exercise."
+  ]
+}

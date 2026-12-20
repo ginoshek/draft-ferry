@@ -1,0 +1,56 @@
+{
+  "schema": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "$ref": "#/definitions/options",
+    "definitions": {
+      "options": {
+        "type": "object",
+        "properties": {
+          "daysUntilClose": {
+            "type": "integer"
+          }
+        }
+      }
+    },
+    "properties": {
+      "issues": {
+        "type": "object"
+      }
+    }
+  },
+  "examples": [
+    {
+      "name": "no settings",
+      "value": {},
+      "expected": true
+    },
+    {
+      "name": "issue settings disabled",
+      "value": {
+        "issues": null
+      },
+      "expected": true
+    },
+    {
+      "name": "issue settings empty",
+      "value": {
+        "issues": {}
+      },
+      "expected": true
+    },
+    {
+      "name": "close delay",
+      "value": {
+        "daysUntilClose": 7
+      },
+      "expected": true
+    },
+    {
+      "name": "unsupported delay",
+      "value": {
+        "daysUntilClose": "7"
+      },
+      "expected": false
+    }
+  ]
+}

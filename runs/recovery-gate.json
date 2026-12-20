@@ -1,0 +1,35 @@
+{
+  "scope": "A separate limited replay on a private copy of the saved jobs. No time from this run counts toward the unattended shift.",
+  "revision": "24b67cb0e7b16574eac9c3d1779b8870f0f874f8",
+  "analysisId": "e0d0d326-5b06-4381-a96f-7fea992d3670",
+  "gateConditions": 6,
+  "openIssues": 0,
+  "initial": {
+    "beginGateUTC": "2026-12-19T17:58:33.841Z",
+    "finalGateUTC": "2026-12-20T00:38:35.773Z",
+    "reason": "Cannot verify current main",
+    "proposed": 0,
+    "held": 701,
+    "reportSHA256": "a7b410beaada3df9cec9e7e3a69a7ee5e6ff903dd4cc99e747c519bb8d70efa6"
+  },
+  "replay": {
+    "beginGateUTC": "2026-12-20T01:34:23.539Z",
+    "finalGateUTC": "2026-12-20T01:34:42.085Z",
+    "gate": "OK",
+    "proposed": 90,
+    "withheld": 611,
+    "reasonCounts": {
+      "hold": 10,
+      "reviewCopy": 90,
+      "agentCheck": 31,
+      "sample": 22,
+      "incomplete": 548
+    },
+    "localResultsReused": 4519,
+    "newLocalResults": 0,
+    "reportSHA256": "c8360e26ca85798bd7aa93eeefd824bffa32f5177dbdcc319f2d3d95074e0b13",
+    "allGroupMeasurementsUnchanged": true
+  },
+  "sameEventsSHA256": "0492271eec8860509b5dbe5994916279d70a5452113f2df8b2b8570117eba38c",
+  "samePlanSHA256": "d058355b33571cd7f94750d65893654020fcce714c6be11d61e34b5e8343230c"
+}

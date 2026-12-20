@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="A JSON Schema migration handoff with observed changes, examples, and a timestamped run log.">
+<title>Draft Ferry · Morning report</title><style>*{box-sizing:border-box}body,h1,h2,h3,p,ul,pre{margin:0}
+:root{--ink:#112b37;--sea:#032536;--foam:#65f3d3;--blue:#006369;--rust:#9b3e18;--muted:#49616b;--edge:#c9d6d9}
+body{font:17px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--ink);background:#f8fbfa;font-variant-numeric:tabular-nums}
+.width{width:90%;max-width:1160px;margin-inline:auto}
+a{color:var(--blue);font-weight:600;text-decoration-color:#95babe;text-underline-offset:4px}
+a:hover{text-decoration-color:currentColor}
+header,footer,.case{background:var(--sea);color:white}
+header a,footer a{color:var(--foam)}
+.top,.logo,.head,nav,.links,.list li{display:flex;align-items:center;gap:.8em;flex-wrap:wrap}
+.top,.head,.list li{justify-content:space-between}
+.top{padding:1.05em 0;border-bottom:1px solid #35515c}
+.logo{font-weight:740;letter-spacing:-.05em;font-size:1.55rem;color:white;text-decoration:none;gap:.46rem}
+nav,.links{gap:1.55em;font-size:.91rem}
+nav a{text-decoration:none}
+.hero{padding:clamp(30px,4.3vw,64px) 0 2.1rem}
+.kicker,.metrics span,.fine,code,pre,small,th{font-size:.84rem}
+.kicker,code,pre,.bar,small{font-family:ui-monospace,"SFMono-Regular",Consolas,monospace}
+.kicker{margin:0!important;color:var(--blue);letter-spacing:.055em;text-transform:uppercase;font-weight:650}
+header .kicker,.case .kicker{color:var(--foam)}
+h1,h2,h3{font-weight:680;line-height:1.09;letter-spacing:-.045em;text-wrap:balance}
+h1{font-size:clamp(2.65rem,5.6vw,5.25rem);margin:.28em 0 .22em}
+h2{font-size:clamp(2.1rem,3.6vw,3.45rem);margin:.48em 0 .36em}
+h3{font-size:1.48rem}
+p{max-width:78ch}
+p+p{margin-top:.9em}
+.lead{font-size:clamp(1rem,1.5vw,1.3rem);max-width:73ch;color:#deeaef}
+.metrics{display:grid;grid-template-columns:1.18fr 1fr 1fr 1fr;gap:1em;margin-top:2.1rem;padding-top:1.55rem;border-top:1px solid #35515c}
+.metrics b{display:block;font-size:clamp(1.35rem,2.85vw,2.45rem);line-height:1.1;letter-spacing:-.05em}
+.metrics span{display:block;margin-top:.5em;color:#ccdee4}
+.recovered{margin-top:1.55em;background:#103b4b;display:flex;align-items:center;gap:1.25rem;padding:1rem 1.1rem;border-radius:6px;font-size:.93rem}
+.recovered span{background:var(--foam);color:var(--sea);padding:.22em .54em;border-radius:3px;font-size:.75rem;font-weight:680;text-transform:uppercase}
+.recovered p{flex:1;color:#ddeded}
+@media(max-width:960px){.recovered{display:grid;gap:.55rem}.recovered span{justify-self:start}}
+main section{padding:clamp(38px,4vw,68px) 0;border-bottom:1px solid var(--edge)}
+main section:last-child{border:none}
+.head{font-size:.93rem}
+.columns,.pair{display:grid;gap:clamp(20px,6.1vw,92px);grid-template-columns:1.13fr 1fr;align-items:start;margin-top:1.25rem}
+.columns h2{margin-top:0}
+.columns>*,.pair>*{min-width:0}
+.pair{grid-template-columns:1fr 1fr;gap:1.8rem;margin-top:1.45rem}
+.pair>p{margin:0;padding-left:1.1rem;border-left:3px solid #28b49a}
+.pair article{padding:1.5rem 1.6rem;background:#e6f2ef;border-radius:8px}
+.pair article p{margin-top:.7rem}
+.case{position:relative;overflow:hidden;border-radius:12px;padding:clamp(20px,2.4vw,36px)}
+.case:before{position:absolute;content:'';top:0;right:0;border:1rem solid #0e5360;border-top-color:#f8fbfa;border-right-color:#f8fbfa}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:clamp(1.25rem,2.25vw,1.95rem);margin:.75em 0;line-height:1.45}
+code{background:#e2eeee;padding:.1em .35em;border-radius:3px;overflow-wrap:anywhere;font-size:.93em}
+mark{color:#ffd0b5;background:#733914;padding:0 .1em}
+.list{list-style:none;padding:0}
+.list li{gap:.48em;padding:.6em 0;border-top:1px solid var(--edge)}
+.case li{border-color:#345561;font-size:.95rem}
+.case b{color:var(--foam)}
+.case b.bad{color:#ffc2a2}
+.sub,.fine{color:var(--muted);max-width:90ch}
+.fine{font-size:.91rem;margin-top:1.1em}
+.plot,.scroll{overflow:auto;overscroll-behavior-inline:contain;margin-top:1.45rem}
+.bars{min-width:36rem;display:flex;align-items:flex-end;gap:1.05%;height:205px;background:linear-gradient(transparent 49.6%,#dde8e7 49.6% 50%,transparent 50%);padding:.25rem .5rem 0}
+.bar{height:148px;flex:1;display:flex;align-items:center;flex-direction:column;justify-content:flex-end;min-width:33px;position:relative;margin-bottom:2em;font-size:.87rem}
+.bar i{display:block;flex-shrink:0;background:#05676c;border-radius:4px 4px 0 0;width:100%}
+.bar:nth-child(even) i{background:#209286}
+.bar:hover i{background:#bd5729}
+.bar small{position:absolute;bottom:-1.9em;color:var(--muted);font-size:.77rem}
+.bar span{font-weight:670;margin-bottom:.38em}
+table{min-width:700px;width:100%;border-collapse:collapse;background:white}
+td,th{padding:.92rem .77rem;text-align:right;border-bottom:1px solid var(--edge);font-size:.95rem}
+thead th{background:#dcebe9;font-size:.84rem;line-height:1.35}
+th:first-child{text-align:left}
+th code{background:none;padding:0}
+details{margin-top:1.6rem;background:#eef4f3;padding:1.15rem 1.5rem;border-radius:6px}
+summary{cursor:pointer;font-weight:650;color:var(--blue)}
+details p{margin-top:1em}
+footer{padding:2.25rem 0 2.5rem}
+footer h2{margin-top:0;font-size:2rem}
+.links{margin:1.15rem 0 1.75rem}
+footer p{color:#bdcdd4;font-size:.9rem}
+@media(max-width:820px){body{font-size:16px}.metrics{grid-template-columns:1fr 1fr;gap:1.4rem}.columns,.pair{grid-template-columns:1fr;gap:1.5rem}.pair article{padding:1.2rem}.head{gap:.45rem}.logo img,.logo svg{width:37px;height:auto}nav{gap:.95em;font-size:.84rem}.bars{min-width:45rem}.kicker{font-size:.75rem}td,th{padding:.77rem .62rem}.links{gap:1rem}details{padding:1rem}.metrics b{font-size:1.55rem}}
+@media(max-width:410px){.metrics{gap:1rem}.metrics b{font-size:1.24rem}.metrics span{font-size:.78rem}}
+@media print{.top nav,.case:before{display:none}header,footer,.case{background:white!important;color:var(--ink)}.case b,.case b.bad,footer p,header .kicker,.metrics span,.lead,.case .kicker,header a,footer a{color:var(--ink)}.width{width:100%}.bars,.scroll,table{min-width:0}table,section,.case{break-inside:avoid}}
+</style></head><body>
+<header><div class="top width">
+<a href="https://github.com/ginoshek/draft-ferry" class="logo"><svg width="48" height="38" viewBox="0 0 48 38" fill="none" aria-hidden="true"><path d="M1 17h46L36 29H11z" fill="#67efd2"/><path d="M12 14h25l-4-6h-8V3h-7v6h-6z" fill="#fafcf9"/><path stroke="#67efd2" stroke-width="2" d="M3 34h39"/></svg>Draft Ferry</a>
+<nav><a href="#risk">First hold</a><a href="#shift">Shift log</a><a href="https://github.com/ginoshek/draft-ferry">Source ↗</a></nav>
+</div>
+<div class="width hero">
+<p class="kicker">Morning report &nbsp; / &nbsp; 19 Dec → 20 Dec 2026 UTC</p>
+<h1>The final gate held every proposal.</h1>
+<p class="lead">Start with the three-item array that stopped validating. Keep its schema on Draft-07 until someone checks the new limit. No source schema changed.</p>
+<div class="metrics">
+<div><b>6h 40m 00s</b><span>6h 38m 26s within job windows</span></div>
+<div><b>4,519</b><span>jobs saved · 11,204 still queued</span></div>
+<div><b>701</b><span>groups withheld / 701 visited</span></div>
+<div><b>Unverified</b><span>SonarQube · <a href="https://github.com/ginoshek/draft-ferry/tree/24b67cb0e7b16574eac9c3d1779b8870f0f874f8">24b67cb0e</a></span></div>
+</div><div class="recovered"><span>Later replay</span><strong>90 review copies</strong><p>At 01:34 UTC the same revision passed on an isolated copy. All 4,519 results were reused. 611 groups stayed on hold.</p><a href="https://github.com/ginoshek/draft-ferry/blob/main/runs/recovery-gate.json">Check both runs ↗</a></div></div></header>
+<main class="width">
+<section class="hold" id="risk">
+<div class="head"><p class="kicker">01 &nbsp; / &nbsp; Open first</p><a href="https://github.com/json-schema-org/JSON-Schema-Test-Suite/blob/b529d5fbf5e200f4723c3a7f895ca1e8aeb07572/validation/tests/ref-legacy.json">Source case ↗</a></div>
+<div class="columns">
+<div><h2>What happened to item three?</h2>
+<p>The old schema points to an array through <code>$ref</code>. Draft-07 ignores <code>maxItems</code> beside that reference. Draft 2020-12 applies it. The limit is two. A previously valid request would now fail.</p>
+<p><strong>Next move</strong> &nbsp;Check whether the author intended a two-item cap. If the old behavior is required, review the proposed removal of that assertion and test downstream inputs.</p></div>
+<article class="case">
+<p class="kicker">ref-legacy.json · group 3 · zero-based</p>
+<pre>{"foo": [1, 2, <mark>3</mark>]}</pre>
+<ul class="list"><li>Published test label <b>Valid</b></li><li>Draft-07 <b>Valid</b></li><li>Header change only <b class="bad">Invalid</b></li><li>Migration candidate <b class="bad">Invalid</b></li></ul>
+</article></div></section>
+<section id="shift">
+<div class="head"><p class="kicker">02 &nbsp; / &nbsp; One worker session</p><a href="https://github.com/ginoshek/draft-ferry/blob/main/runs/jobs.jsonl">Read job timestamps ↗</a></div>
+<h2>When the work happened</h2>
+<p class="sub">19 Dec 17:58:35 → 20 Dec 00:38:35 UTC. Each bar counts saved results in the next 30 minutes. The last interval ends with the final result shown.</p>
+<div class="plot" tabindex="0" role="group" aria-label="Jobs committed per interval in UTC"><div class="bars"><div class="bar" title="17:58–18:28 UTC · 536 jobs"><span>536</span><i style="height:100.000%"></i><small>17:58</small></div><div class="bar" title="18:28–18:58 UTC · 514 jobs"><span>514</span><i style="height:95.896%"></i><small>18:28</small></div><div class="bar" title="18:58–19:28 UTC · 486 jobs"><span>486</span><i style="height:90.672%"></i><small>18:58</small></div><div class="bar" title="19:28–19:58 UTC · 525 jobs"><span>525</span><i style="height:97.948%"></i><small>19:28</small></div><div class="bar" title="19:58–20:28 UTC · 487 jobs"><span>487</span><i style="height:90.858%"></i><small>19:58</small></div><div class="bar" title="20:28–20:58 UTC · 336 jobs"><span>336</span><i style="height:62.687%"></i><small>20:28</small></div><div class="bar" title="20:58–21:28 UTC · 243 jobs"><span>243</span><i style="height:45.336%"></i><small>20:58</small></div><div class="bar" title="21:28–21:58 UTC · 180 jobs"><span>180</span><i style="height:33.582%"></i><small>21:28</small></div><div class="bar" title="21:58–22:28 UTC · 302 jobs"><span>302</span><i style="height:56.343%"></i><small>21:58</small></div><div class="bar" title="22:28–22:58 UTC · 198 jobs"><span>198</span><i style="height:36.940%"></i><small>22:28</small></div><div class="bar" title="22:58–23:28 UTC · 228 jobs"><span>228</span><i style="height:42.537%"></i><small>22:58</small></div><div class="bar" title="23:28–23:58 UTC · 210 jobs"><span>210</span><i style="height:39.179%"></i><small>23:28</small></div><div class="bar" title="23:58–00:28 UTC · 205 jobs"><span>205</span><i style="height:38.246%"></i><small>23:58</small></div><div class="bar" title="00:28–00:38 UTC · 69 jobs"><span>69</span><i style="height:12.873%"></i><small>00:28</small></div></div></div>
+<div class="pair"><p><strong>3,043 labeled jobs</strong><br>1,476 further jobs started from distinct structural mutations. No extra job has a supplied label.</p><p><strong>9,038 probe choices</strong><br>Scout picked a boundary. Steward saw the measurement and picked a follow-up. 393 choices used a fallback. 1,951 jobs combined two edits.</p></div>
+<details><summary>What the time evidence covers</summary>
+        <p>We subtracted 0 ms for unexplained intervals of at least 60 seconds. The largest observed event gap was 25,447 ms. The separate job-window sum also removes short gaps between jobs. Both measurements include model waits. The one-job interruption and offline replay are separate.</p>
+        <p>The recorder logged 31,633 checkpoint events. The local audit checked 4,519 final checkpoints and 4,519 result files by digest. Public rows allow independent arithmetic checks. Hashes alone cannot attest who ran a process or reproduce private events.</p>
+        <p>Public job log SHA-256 <code>a84f04329b7335ded3e220023d40d3b8df1532027b36d3bbb2bdc97084c97602</code></p></details>
+</section><section id="findings">
+<div class="head"><p class="kicker">03 &nbsp; / &nbsp; Decisions on disk</p><a href="https://github.com/ginoshek/draft-ferry/blob/main/runs/morning.md">Text handoff ↗</a></div>
+<h2>What stayed on board?</h2>
+<div class="columns"><div>
+<p>The worker finished the planned jobs for <strong>153 groups</strong>. 548 were partly tested. A full group can still be held because a test was omitted, a choice fell back or a validator disagreed.</p>
+<p>The gate checked the worker on <a href="https://github.com/ginoshek/draft-ferry/tree/24b67cb0e7b16574eac9c3d1779b8870f0f874f8">this revision</a>. The starting check passed. The closing check could not verify main. It left the review folder empty. The reason for the failed lookup is unknown.</p>
+<p>In the later replay, the same analysis passed all six conditions. Of the 121 groups waiting at the gate, 31 failed agent checks. The remaining 90 went to a local review folder. No files were applied.</p></div>
+<div><ul class="list"><li><span>Incomplete or omitted cases</span><b>548</b></li><li><span>Quality gate block</span><b>121</b></li><li><span>Insufficient sample</span><b>22</b></li><li><span>Schema or test concern</span><b>10</b></li></ul><p class="fine">One stopping reason per group visited, in the worker’s decision order. 0 untouched groups sit outside this list.</p></div></div>
+</section>
+<section id="measure">
+<div class="head"><p class="kicker">04 &nbsp; / &nbsp; Recheck with the original engine</p><a href="https://github.com/ginoshek/draft-ferry/blob/main/runs/metrics.json">Data ↗</a></div>
+<h2>1,216 decisions recovered</h2>
+<p>With a header change alone, the validator returned no answer on 1,262 distinct inputs. On 1,216 of them the migration candidate gave the same answer as the Draft-07 validator. This happened across 39 groups with recovered decisions of either kind. The original validator can itself disagree with a label.</p>
+<div class="scroll" tabindex="0" role="region" aria-label="Replay comparison">
+<table><thead><tr><th scope="col">Scope</th><th scope="col">Distinct</th><th scope="col">Header only<br>No result</th><th scope="col">Candidate<br>Recovered</th><th scope="col">Candidate<br>Changed</th><th scope="col">No comparison</th></tr></thead><tbody><tr><th scope="row">Original labeled inputs</th><td>3,043</td><td>240</td><td>238</td><td>1</td><td>2</td></tr><tr><th scope="row">Beyond the initial checks</th><td>2,376</td><td>380</td><td>355</td><td>5</td><td>25</td></tr><tr><th scope="row">All observed inputs</th><td>9,836</td><td>1,262</td><td>1,216</td><td>16</td><td>46</td></tr></tbody></table>
+</div>
+<p class="fine">We replayed 13,557 recorded rows with the same engine, then counted each schema and input pair once. The first two rows are subsets. The total also includes probes inside the initial checks. Recovered counts header failures that now match the old decision. Changed counts opposite Boolean outcomes. No comparison means one of the old and candidate validators gave no answer.</p>
+<details><summary>What did the agents add?</summary>
+<p>The automatic preflight across all planned groups already contained 11 rows with changed decisions, 3 original label conflicts and 26 rows without a candidate result. Those rows can repeat. The agents reached 2,376 distinct inputs outside those initial checks. Among the extra inputs, 5 changed decisions and 25 could not be compared. A finite run cannot certify schema equivalence.</p>
+<p>In the full replay, the header-only change flipped 16 answers. Of those, the candidate recovered 0. Among inputs where changing only the header preserved the old answer, the candidate failed to match it on 0.</p></details>
+</section>
+<section id="subset">
+<div class="head"><p class="kicker">05 &nbsp; / &nbsp; An agent made a bad guess</p><a href="https://github.com/ginoshek/draft-ferry/blob/main/runs/subsets.json">All 64 tests ↗</a></div>
+<h2>Scout blamed the wrong field.</h2>
+<p>In a <a href="https://github.com/SchemaStore/schemastore/blob/900a72c47bc8fe9ffc26a086242e1400cb0d8e08/src/schemas/json/stale.json">Stale configuration</a>, Scout expected removing <code>daysUntilClose</code> to help. The disagreement survived. Steward then removed <code>daysUntilStale</code>. It survived again. These were two new inputs showing a failure already present in the starting case.</p>
+<div class="columns"><div><h3>Hold the values fixed</h3><p style="margin-top:1em">We checked every subset of the six fields separately with the original engine. All 32 configurations retaining <code>issues</code> with a null value changed the decision. The remaining 32 agreed. Replacing null with an empty object restored agreement in all 32 affected cases.</p></div>
+<div class="case"><p class="kicker">Smallest failing subset</p><pre>{"issues": <mark>null</mark>}</pre>
+<ul class="list"><li>Changes with the delay field <b>16 of 32</b></li><li>Changes without that field <b>16 of 32</b></li></ul></div></div>
+<p class="fine">This controlled test covers one record at its observed values. The checks are separate from shift totals. To try a smaller, self-contained example, run <code>node src/cli.mjs compare examples/issue-override.json</code>.</p></section>
+<section>
+<div class="head"><p class="kicker">06 &nbsp; / &nbsp; Tirion’s suggestions</p><a href="https://github.com/ginoshek/draft-ferry/blob/main/runs/timeline.md">Development log ↗</a></div>
+<h2>Keep the suggestions in review.</h2>
+<p>During the shift, the workflow asked Tirion for 4 bounded suggestions. The subsequent replay confirmed a match on 3. Each match applies to the inputs tested. No suggestion can release a held group.</p>
+<div class="scroll" tabindex="0" role="region" aria-label="Advice outcomes"><table>
+<thead><tr><th scope="col">Schema</th><th scope="col">Recorded</th><th scope="col">Replay</th><th scope="col">Drift rows<br>before → after</th><th scope="col">Checks / distinct</th></tr></thead>
+<tbody><tr><th scope="row"><code>store/minecraft-recipe</code></th><td>Matched</td><td>Matched</td><td>2 → 0</td><td>28 / 28</td></tr><tr><th scope="row"><code>conformance/ref-legacy.json#3</code></th><td>Matched</td><td>Matched</td><td>2 → 0</td><td>28 / 14</td></tr><tr><th scope="row"><code>store/stale</code></th><td>Matched</td><td>Matched</td><td>3 → 0</td><td>145 / 130</td></tr><tr><th scope="row"><code>store/webextension</code></th><td>Rejected</td><td>No valid edit</td><td>—</td><td>—</td></tr></tbody></table></div>
+<p class="fine">The replay tests the proposed edit on all preflight rows plus each extra input once. Drift uses comparable rows, including repetitions. A match needs prior drift, zero drift after the edit and no unresolved comparisons.</p>
+<div class="pair">
+<article><h3>A cached verdict can mislead</h3><p>A separate order test reused the same proposed edit on two batches. An early match masked a later mismatch in one of the four controls. Cache the idea and check each new input again.</p></article>
+<article><h3>Two agreeing engines can be wrong</h3><p>On 3,043 labeled inputs, the old validator disagreed with three labels. Setting <code>allErrors</code> to true in a separate comparison reduced this to one. Two candidate results still failed to run. The recorded scores above retain the settings used during the shift.</p></article>
+</div>
+</section>
+<section>
+<div class="head"><p class="kicker">07 &nbsp; / &nbsp; Separate interruption test</p><a href="https://github.com/ginoshek/draft-ferry/blob/main/runs/recovery.md">Recovery evidence ↗</a></div>
+<h2>The checkpoint loaded in 698 ms.</h2>
+<p>The controller killed the live worker while Steward was reviewing a measurement. The replacement restored the same checkpoint digest. It saved a single result 1,486 ms after the observed stop. A third launch sent zero requests. The first review request may have finished on the server.</p>
+<p class="fine">This exercise took place before the shift. Separately, during development, 45 of 58 Tirion calls had matching local drafts. One invocation was interrupted and one reached a step limit.</p>
+</section>
+</main>
+<footer><div class="width"><h2>Check the evidence</h2><div class="links">
+<a href="https://github.com/ginoshek/draft-ferry/blob/main/runs/summary.json">Timing summary</a><a href="https://github.com/ginoshek/draft-ferry/blob/main/runs/jobs.jsonl">Saved jobs</a><a href="https://github.com/ginoshek/draft-ferry/blob/main/runs/metrics.json">Aggregates</a><a href="https://sonarcloud.io/dashboard?id=draft-ferry-lab_draft-ferry">Current SonarQube</a><a href="https://github.com/ginoshek/draft-ferry">Repository</a></div>
+<p>Draft Ferry · Public JSON Schema fixtures · No private datasets</p></div></footer>
+</body></html>

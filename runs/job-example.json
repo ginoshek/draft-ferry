@@ -1,0 +1,161 @@
+{
+  "source": "conformance/ref-legacy.json#3",
+  "specIndex": 1,
+  "inputSHA256": [
+    "43f7b37de20e45cd5a8d6052d0f6ae625b668040032fe19b82c3770ee4331672",
+    "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+    "7013459b4092795a195386ef24ad38e05d58c532e3cd008ed9b3480a32d75933"
+  ],
+  "observations": [
+    {
+      "name": "1",
+      "expected": true,
+      "old": true,
+      "naive": false,
+      "candidate": false
+    },
+    {
+      "name": "p0",
+      "expected": null,
+      "old": true,
+      "naive": true,
+      "candidate": true
+    },
+    {
+      "name": "q1",
+      "expected": null,
+      "old": false,
+      "naive": false,
+      "candidate": false
+    }
+  ],
+  "choices": [
+    {
+      "probe": "p0",
+      "reason": "Removing the field with $ref siblings directly addresses the identified risk of broken references.",
+      "fallback": false
+    },
+    {
+      "probe": "q1",
+      "reason": "Add null field foo to complement the observed test.",
+      "fallback": false
+    }
+  ],
+  "decision": "hold",
+  "cached": {
+    "outcome": "matched",
+    "cached": true
+  },
+  "jobKeySHA256": "623a785f4fc1aae38550186c684a9f1e258e8cd077c19335b014fabc05989c0f",
+  "resultSHA256": "8363cc771bd7b9a8331ca55bd0aeec72daa97167a2dbb89828258646f841aef6",
+  "timeline": [
+    {
+      "kind": "begin",
+      "at": "2026-12-19T17:59:01.005Z"
+    },
+    {
+      "kind": "workflow.started",
+      "at": "2026-12-19T17:59:01.009Z"
+    },
+    {
+      "kind": "workflow.step.started",
+      "node": "input",
+      "at": "2026-12-19T17:59:01.013Z"
+    },
+    {
+      "kind": "workflow.step.finished",
+      "node": "input",
+      "at": "2026-12-19T17:59:01.018Z"
+    },
+    {
+      "kind": "workflow.step.started",
+      "node": "pick",
+      "at": "2026-12-19T17:59:01.029Z"
+    },
+    {
+      "kind": "http.start",
+      "at": "2026-12-19T17:59:01.034Z"
+    },
+    {
+      "kind": "http.headers",
+      "status": 200,
+      "at": "2026-12-19T17:59:02.467Z"
+    },
+    {
+      "kind": "workflow.step.finished",
+      "node": "pick",
+      "at": "2026-12-19T17:59:02.474Z"
+    },
+    {
+      "kind": "workflow.step.started",
+      "node": "measure",
+      "at": "2026-12-19T17:59:02.490Z"
+    },
+    {
+      "kind": "probe",
+      "probe": "p0",
+      "at": "2026-12-19T17:59:02.495Z"
+    },
+    {
+      "kind": "workflow.step.finished",
+      "node": "measure",
+      "at": "2026-12-19T17:59:02.499Z"
+    },
+    {
+      "kind": "workflow.step.started",
+      "node": "review",
+      "at": "2026-12-19T17:59:02.514Z"
+    },
+    {
+      "kind": "http.start",
+      "at": "2026-12-19T17:59:02.519Z"
+    },
+    {
+      "kind": "http.headers",
+      "status": 200,
+      "at": "2026-12-19T17:59:03.758Z"
+    },
+    {
+      "kind": "workflow.step.finished",
+      "node": "review",
+      "at": "2026-12-19T17:59:03.765Z"
+    },
+    {
+      "kind": "workflow.step.started",
+      "node": "verify",
+      "at": "2026-12-19T17:59:03.781Z"
+    },
+    {
+      "kind": "probe",
+      "probe": "q1",
+      "at": "2026-12-19T17:59:03.785Z"
+    },
+    {
+      "kind": "screen",
+      "at": "2026-12-19T17:59:03.789Z"
+    },
+    {
+      "kind": "workflow.step.finished",
+      "node": "verify",
+      "at": "2026-12-19T17:59:03.793Z"
+    },
+    {
+      "kind": "workflow.step.started",
+      "node": "final",
+      "at": "2026-12-19T17:59:03.803Z"
+    },
+    {
+      "kind": "workflow.step.finished",
+      "node": "final",
+      "at": "2026-12-19T17:59:03.806Z"
+    },
+    {
+      "kind": "workflow.finished",
+      "at": "2026-12-19T17:59:03.832Z"
+    },
+    {
+      "kind": "committed",
+      "at": "2026-12-19T17:59:03.840Z"
+    }
+  ]
+}

@@ -1,0 +1,266 @@
+{
+  "scope": "Development after the recorded shift. This was a separate, supervised maintenance exercise using Omega and Tirion. No time or tasks from this exercise are counted in the shift. A completed runner can still propose the wrong change.",
+  "base": "24b67cb0e7b16574eac9c3d1779b8870f0f874f8",
+  "activities": [
+    {
+      "target": "test/options.test.mjs",
+      "beginUTC": "2026-12-20T01:39:36.304Z",
+      "endUTC": "2026-12-20T01:40:27.759Z",
+      "omegaAction": "test",
+      "runnerStatus": "failed",
+      "traceSHA256": "02084278a1e273cd80652b47bd1f265bff2d873654e3c181c8f183ad43155166",
+      "tirionStartUTC": "2026-12-20T01:39:46.662Z",
+      "tirionEndUTC": "2026-12-20T01:40:27.501Z",
+      "responseSHA256": "be46b861f901fab3712899787290c2da10c3d4c88a4a55af09b16c3748ec9194",
+      "reviewedFileSHA256": "2dcc962bf55d51df7fba249bf0f4c3cd6f3e5dc65373db1cafed5cbf0c448533",
+      "use": "declined"
+    },
+    {
+      "target": "test/options.test.mjs",
+      "beginUTC": "2026-12-20T01:41:52.726Z",
+      "endUTC": "2026-12-20T01:43:16.849Z",
+      "omegaAction": "test",
+      "runnerStatus": "succeeded",
+      "traceSHA256": "7c73c026b349ea7bed5dabb019e789ae4bf914ace1206ce9a8820d680af331bb",
+      "tirionStartUTC": "2026-12-20T01:42:01.043Z",
+      "tirionEndUTC": "2026-12-20T01:43:16.574Z",
+      "responseSHA256": "68cbb60cd536d17af799b34a8ef9c70fe3c09855ae0a06a56f254c4d04050bd4",
+      "proposalSHA256": "f352f98486cca68cef252245b5fb44378288a65de2447fa9091b1c0364aeea10",
+      "reviewedFileSHA256": "2dcc962bf55d51df7fba249bf0f4c3cd6f3e5dc65373db1cafed5cbf0c448533",
+      "use": "declined"
+    },
+    {
+      "target": "test/options.test.mjs",
+      "beginUTC": "2026-12-20T01:46:05.002Z",
+      "endUTC": "2026-12-20T01:47:35.075Z",
+      "omegaAction": "test",
+      "runnerStatus": "succeeded",
+      "traceSHA256": "0c4916a286d5caa6354eafce9e7d141cc316ed23ba34655e14a8d1d56c0a4c35",
+      "tirionStartUTC": "2026-12-20T01:46:12.508Z",
+      "tirionEndUTC": "2026-12-20T01:47:34.805Z",
+      "responseSHA256": "2aa5673c4dcd9f95edd386ff91127533e9063c27d0feb6aea47f6f3c0be9e199",
+      "proposalSHA256": "2dcc962bf55d51df7fba249bf0f4c3cd6f3e5dc65373db1cafed5cbf0c448533",
+      "reviewedFileSHA256": "2dcc962bf55d51df7fba249bf0f4c3cd6f3e5dc65373db1cafed5cbf0c448533",
+      "use": "unchanged"
+    },
+    {
+      "target": "src/compare.mjs",
+      "beginUTC": "2026-12-20T01:48:19.719Z",
+      "endUTC": "2026-12-20T01:49:16.217Z",
+      "omegaAction": "edit",
+      "runnerStatus": "succeeded",
+      "traceSHA256": "fdd35c03ecc42daf9c4a8c92de23e5c60f50fc4923194eb877ffdd4e776a2210",
+      "tirionStartUTC": "2026-12-20T01:48:33.645Z",
+      "tirionEndUTC": "2026-12-20T01:49:15.822Z",
+      "responseSHA256": "73f923fe6f04a1eb293c1438ef37b8d07037d5d2c6094c295ee4863c02c6e4da",
+      "proposalSHA256": "90201f652ca5866e039cf54d008353160d8124940bb7e965195babb56221a987",
+      "reviewedFileSHA256": "601a9ac73b0da884d7e779dafeef0713c223c60af4fbad2c387668412645df85",
+      "use": "declined"
+    },
+    {
+      "target": "test/report-order.test.mjs",
+      "beginUTC": "2026-12-20T01:50:20.868Z",
+      "endUTC": "2026-12-20T01:52:57.210Z",
+      "omegaAction": "test",
+      "runnerStatus": "succeeded",
+      "traceSHA256": "7e074962966b4b00e8282a1010069010e273f92de6ccd8203acf036d15a98849",
+      "tirionStartUTC": "2026-12-20T01:50:30.362Z",
+      "tirionEndUTC": "2026-12-20T01:52:56.772Z",
+      "responseSHA256": "6a89ef0c157fdae0cc075fcf81a386ffcc8d306ffefa50fd3a1f5048591a60ae",
+      "proposalSHA256": "1a52eaa45e70f3cfba422f826d6269f65a446d12aeab7abe831ab56aa9a1280c",
+      "reviewedFileSHA256": "f53a7057ff21cf464b5b8f14b556af57d5efe6b374baa4d85ab6f4ff147048c2",
+      "use": "declined"
+    },
+    {
+      "target": "src/compare.mjs",
+      "beginUTC": "2026-12-20T01:53:48.188Z",
+      "endUTC": "2026-12-20T01:54:13.701Z",
+      "omegaAction": "edit",
+      "runnerStatus": "succeeded",
+      "traceSHA256": "4ef145e293c0f06448c51efc047dbfd7c828634ba4b2e79086129d1409977cea",
+      "tirionStartUTC": "2026-12-20T01:53:54.332Z",
+      "tirionEndUTC": "2026-12-20T01:54:13.647Z",
+      "responseSHA256": "8698405f8eeb8b30c85b77f1214c04373ddbb5b63756db314f911610148a4eef",
+      "proposalSHA256": "601a9ac73b0da884d7e779dafeef0713c223c60af4fbad2c387668412645df85",
+      "reviewedFileSHA256": "601a9ac73b0da884d7e779dafeef0713c223c60af4fbad2c387668412645df85",
+      "use": "unchanged"
+    },
+    {
+      "target": "test/report-order.test.mjs",
+      "beginUTC": "2026-12-20T01:54:51.644Z",
+      "endUTC": "2026-12-20T01:55:46.648Z",
+      "omegaAction": "test",
+      "runnerStatus": "succeeded",
+      "traceSHA256": "f33c3f04002ce1e00eedf93e03dfa4068410c4694562fd6de9602707be687839",
+      "tirionStartUTC": "2026-12-20T01:54:58.025Z",
+      "tirionEndUTC": "2026-12-20T01:55:46.366Z",
+      "responseSHA256": "d7dc3946c40e3b31a33fc88f872cef07ea94d2278807ccdcc70c51a5ee937eef",
+      "proposalSHA256": "4a332fa13c50686f5d6364f0a72816e1a38864f2dd261f2d54500f884f1c780d",
+      "reviewedFileSHA256": "f53a7057ff21cf464b5b8f14b556af57d5efe6b374baa4d85ab6f4ff147048c2",
+      "use": "extended"
+    },
+    {
+      "target": "src/adviser.mjs",
+      "beginUTC": "2026-12-20T01:56:23.081Z",
+      "endUTC": "2026-12-20T01:57:01.870Z",
+      "omegaAction": "edit",
+      "runnerStatus": "failed",
+      "traceSHA256": "64f25110eca5e215ef586eb10cc9b7c7fced6fac57eba39b77578c5ac375a8e1",
+      "tirionStartUTC": "2026-12-20T01:56:34.293Z",
+      "tirionEndUTC": "2026-12-20T01:57:01.666Z",
+      "responseSHA256": "838e40820a9a157fe16231ad9fd6e256d13a7bd3dc4b5246674cafaefc2fae08",
+      "reviewedFileSHA256": "87ecf6e2edf0df2a9fddb9b245f316fdf169f8d56c77d944dd024649f7ccf929",
+      "use": "declined"
+    },
+    {
+      "target": "src/adviser.mjs",
+      "beginUTC": "2026-12-20T01:57:30.901Z",
+      "endUTC": "2026-12-20T01:58:11.547Z",
+      "omegaAction": "edit",
+      "runnerStatus": "failed",
+      "traceSHA256": "6de0e8487ef63eae05359662ebc758f062aa5da1e9b884f7d39385a201146d7c",
+      "tirionStartUTC": "2026-12-20T01:57:42.740Z",
+      "tirionEndUTC": "2026-12-20T01:58:11.255Z",
+      "responseSHA256": "470c2ee4a2cd25d4117ae9a267fd0c641e8bb1df7a56fe4c0293e9d5340fc1f6",
+      "reviewedFileSHA256": "87ecf6e2edf0df2a9fddb9b245f316fdf169f8d56c77d944dd024649f7ccf929",
+      "use": "declined"
+    },
+    {
+      "target": "src/report.mjs",
+      "beginUTC": "2026-12-20T01:59:13.604Z",
+      "endUTC": "2026-12-20T02:01:24.174Z",
+      "omegaAction": "edit",
+      "runnerStatus": "failed",
+      "traceSHA256": "3773c6c4c221fcf941b87045b0939ccf9b6e3acec9797f01e21570176d83d914",
+      "tirionStartUTC": "2026-12-20T01:59:16.007Z",
+      "tirionEndUTC": "2026-12-20T02:01:23.938Z",
+      "responseSHA256": "dc2d379b2625bf7b9d5797f0d1b5a507b70cfcee9067166d71eff254936558ee",
+      "reviewedFileSHA256": "b723097b395dab0035e9225d65df14d83ef4df20e3c59c5c1dd85bdfe7dec35b",
+      "use": "declined"
+    },
+    {
+      "target": "src/adviser.mjs",
+      "beginUTC": "2026-12-20T02:02:17.650Z",
+      "endUTC": "2026-12-20T02:02:59.193Z",
+      "omegaAction": "edit",
+      "runnerStatus": "failed",
+      "traceSHA256": "b49930508a47819859b21313e10467557f160a3f84f5f33c0b72d5325bfbcaa6",
+      "tirionStartUTC": "2026-12-20T02:02:27.607Z",
+      "tirionEndUTC": "2026-12-20T02:02:59.033Z",
+      "responseSHA256": "0bf9fb0ac742eef022c0578360c6ab74c1f6326929b1b9fdf4d3f1ea130274cb",
+      "reviewedFileSHA256": "87ecf6e2edf0df2a9fddb9b245f316fdf169f8d56c77d944dd024649f7ccf929",
+      "use": "declined"
+    },
+    {
+      "target": "src/report.mjs",
+      "beginUTC": "2026-12-20T02:03:12.020Z",
+      "endUTC": "2026-12-20T02:03:42.820Z",
+      "omegaAction": "edit",
+      "runnerStatus": "succeeded",
+      "traceSHA256": "a78c2a9e403fbea58fd098e1be4487708d8b3e822c24ebe5e21167fcb2f7a8da",
+      "tirionStartUTC": "2026-12-20T02:03:20.151Z",
+      "tirionEndUTC": "2026-12-20T02:03:42.764Z",
+      "responseSHA256": "1cbfc4a3106d42f47805b32a5c241d67b2570be167fb512a38a7d4103b40dff6",
+      "proposalSHA256": "8fe715b310287b105bf6507351f232292dca9e726a849c1950427680774ae90a",
+      "reviewedFileSHA256": "b723097b395dab0035e9225d65df14d83ef4df20e3c59c5c1dd85bdfe7dec35b",
+      "use": "declined"
+    },
+    {
+      "target": "src/report.mjs",
+      "beginUTC": "2026-12-20T02:06:04.488Z",
+      "endUTC": "2026-12-20T02:06:37.250Z",
+      "omegaAction": "edit",
+      "runnerStatus": "succeeded",
+      "traceSHA256": "a0eb887122fc5433ffeb9bb2bfb0359a0f4cb8ea9ef545d8224f8033e3dbf319",
+      "tirionStartUTC": "2026-12-20T02:06:14.508Z",
+      "tirionEndUTC": "2026-12-20T02:06:37.136Z",
+      "responseSHA256": "c9f4749620072f295f9bc0be1a3ae1f5e970e12464bfc46681b03518a1fdc8bb",
+      "proposalSHA256": "8fe715b310287b105bf6507351f232292dca9e726a849c1950427680774ae90a",
+      "reviewedFileSHA256": "b723097b395dab0035e9225d65df14d83ef4df20e3c59c5c1dd85bdfe7dec35b",
+      "use": "declined"
+    }
+  ],
+  "checks": {
+    "optionRegressionsBefore": {
+      "tests": 2,
+      "pass": 0,
+      "fail": 2,
+      "sha256": "2bd2155a6507bb17bf8063a61d412ff2cc8b93be9fb8d1a28bb10e3970e9ce4e"
+    },
+    "optionRegressionsAfter": {
+      "tests": 2,
+      "pass": 2,
+      "fail": 0,
+      "sha256": "123d579f9fc464db6efb3efcda205489cf7e09e7e6174b8a78d1d0cd3b4b22b4"
+    },
+    "fullSuite": {
+      "tests": 72,
+      "pass": 72,
+      "fail": 0,
+      "sha256": "8a91583111b65b79e8b8b6d72c75c5086c9f35ae70e8bafb853530243a2a0410"
+    },
+    "labeled": {
+      "count": 3043,
+      "groups": 701,
+      "before": {
+        "errors": 0,
+        "disagrees": 3,
+        "candidateErrors": 2,
+        "candidateDisagrees": 4,
+        "drift": 1
+      },
+      "after": {
+        "errors": 0,
+        "disagrees": 1,
+        "candidateErrors": 2,
+        "candidateDisagrees": 2,
+        "drift": 1
+      },
+      "changed": [
+        {
+          "group": "conformance/contains.json#6",
+          "index": 0,
+          "inputHash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "expected": false,
+          "baseline": [
+            true,
+            true
+          ],
+          "alternative": [
+            false,
+            false
+          ]
+        },
+        {
+          "group": "conformance/contains.json#6",
+          "index": 1,
+          "inputHash": "cec35d191f4a2ca2e8d72e0d763c69a3ab0876b05292f7accca6d7511ab9baf0",
+          "expected": false,
+          "baseline": [
+            true,
+            true
+          ],
+          "alternative": [
+            false,
+            false
+          ]
+        }
+      ]
+    },
+    "cachedFollowUps": {
+      "scope": "Real Ajv with fixed assistant reply and a local file cache. No inference.",
+      "before": [
+        false,
+        true,
+        true,
+        true
+      ],
+      "after": [
+        true,
+        true,
+        true,
+        true
+      ]
+    }
+  }
+}

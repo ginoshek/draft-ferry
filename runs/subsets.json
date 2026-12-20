@@ -1,0 +1,667 @@
+{
+  "scope": "One public configuration and subsets at their recorded values. These additional checks are separate from the worker.",
+  "group": "store/stale",
+  "fixtureIndex": 3,
+  "variantIndex": 7,
+  "scout": "Removing the daysUntilClose field directly addresses the risk of $ref siblings by eliminating the conflicting property that caused the schema validation failure",
+  "steward": "Remove field daysUntilStale",
+  "recorded": [
+    {
+      "name": "boundary",
+      "inputSHA256": "2a0f205fd133445caf08a6b0c7b0f6b4cda6c3a2515f12dc3530e32138054791",
+      "keys": [
+        "daysUntilClose",
+        "daysUntilStale",
+        "exemptLabels",
+        "issues",
+        "pulls",
+        "staleLabel"
+      ],
+      "preflight": true,
+      "old": true,
+      "candidate": false
+    },
+    {
+      "name": "p0",
+      "inputSHA256": "c054f678588f78e842eef38f9f52b70f2382c0c4e3994efa0df96a1dfa7831de",
+      "keys": [
+        "daysUntilStale",
+        "exemptLabels",
+        "issues",
+        "pulls",
+        "staleLabel"
+      ],
+      "preflight": false,
+      "old": true,
+      "candidate": false
+    },
+    {
+      "name": "q0",
+      "inputSHA256": "d11b55145ac7eac9b42f88a8614c2e1e2d0db5a10fca96040775b65ba5e831b4",
+      "keys": [
+        "exemptLabels",
+        "issues",
+        "pulls",
+        "staleLabel"
+      ],
+      "preflight": false,
+      "old": true,
+      "candidate": false
+    }
+  ],
+  "counts": {
+    "cases": 64,
+    "changed": 32,
+    "unchanged": 32,
+    "flipsWithClose": 16,
+    "flipsWithoutClose": 16,
+    "flipsWithIssues": 32,
+    "flipsWithoutIssues": 0,
+    "matchedWithEmptyObject": 32
+  },
+  "minimal": [
+    {
+      "input": {},
+      "old": true,
+      "candidate": true
+    },
+    {
+      "input": {
+        "issues": null
+      },
+      "old": true,
+      "candidate": false
+    },
+    {
+      "input": {
+        "issues": {}
+      },
+      "old": true,
+      "candidate": true
+    },
+    {
+      "input": {
+        "daysUntilClose": 7
+      },
+      "old": true,
+      "candidate": true
+    }
+  ],
+  "all": [
+    {
+      "kept": [],
+      "old": true,
+      "candidate": true
+    },
+    {
+      "kept": [
+        "daysUntilClose"
+      ],
+      "old": true,
+      "candidate": true
+    },
+    {
+      "kept": [
+        "daysUntilStale"
+      ],
+      "old": true,
+      "candidate": true
+    },
+    {
+      "kept": [
+        "daysUntilClose",
+        "daysUntilStale"
+      ],
+      "old": true,
+      "candidate": true
+    },
+    {
+      "kept": [
+        "exemptLabels"
+      ],
+      "old": true,
+      "candidate": true
+    },
+    {
+      "kept": [
+        "daysUntilClose",
+        "exemptLabels"
+      ],
+      "old": true,
+      "candidate": true
+    },
+    {
+      "kept": [
+        "daysUntilStale",
+        "exemptLabels"
+      ],
+      "old": true,
+      "candidate": true
+    },
+    {
+      "kept": [
+        "daysUntilClose",
+        "daysUntilStale",
+        "exemptLabels"
+      ],
+      "old": true,
+      "candidate": true
+    },
+    {
+      "kept": [
+        "issues"
+      ],
+      "old": true,
+      "candidate": false
+    },
+    {
+      "kept": [
+        "daysUntilClose",
+        "issues"
+      ],
+      "old": true,
+      "candidate": false
+    },
+    {
+      "kept": [
+        "daysUntilStale",
+        "issues"
+      ],
+      "old": true,
+      "candidate": false
+    },
+    {
+      "kept": [
+        "daysUntilClose",
+        "daysUntilStale",
+        "issues"
+      ],
+      "old": true,
+      "candidate": false
+    },
+    {
+      "kept": [
+        "exemptLabels",
+        "issues"
+      ],
+      "old": true,
+      "candidate": false
+    },
+    {
+      "kept": [
+        "daysUntilClose",
+        "exemptLabels",
+        "issues"
+      ],
+      "old": true,
+      "candidate": false
+    },
+    {
+      "kept": [
+        "daysUntilStale",
+        "exemptLabels",
+        "issues"
+      ],
+      "old": true,
+      "candidate": false
+    },
+    {
+      "kept": [
+        "daysUntilClose",
+        "daysUntilStale",
+        "exemptLabels",
+        "issues"
+      ],
+      "old": true,
+      "candidate": false
+    },
+    {
+      "kept": [
+        "pulls"
+      ],
+      "old": true,
+      "candidate": true
+    },
+    {
+      "kept": [
+        "daysUntilClose",
+        "pulls"
+      ],
+      "old": true,
+      "candidate": true
+    },
+    {
+      "kept": [
+        "daysUntilStale",
+        "pulls"
+      ],
+      "old": true,
+      "candidate": true
+    },
+    {
+      "kept": [
+        "daysUntilClose",
+        "daysUntilStale",
+        "pulls"
+      ],
+      "old": true,
+      "candidate": true
+    },
+    {
+      "kept": [
+        "exemptLabels",
+        "pulls"
+      ],
+      "old": true,
+      "candidate": true
+    },
+    {
+      "kept": [
+        "daysUntilClose",
+        "exemptLabels",
+        "pulls"
+      ],
+      "old": true,
+      "candidate": true
+    },
+    {
+      "kept": [
+        "daysUntilStale",
+        "exemptLabels",
+        "pulls"
+      ],
+      "old": true,
+      "candidate": true
+    },
+    {
+      "kept": [
+        "daysUntilClose",
+        "daysUntilStale",
+        "exemptLabels",
+        "pulls"
+      ],
+      "old": true,
+      "candidate": true
+    },
+    {
+      "kept": [
+        "issues",
+        "pulls"
+      ],
+      "old": true,
+      "candidate": false
+    },
+    {
+      "kept": [
+        "daysUntilClose",
+        "issues",
+        "pulls"
+      ],
+      "old": true,
+      "candidate": false
+    },
+    {
+      "kept": [
+        "daysUntilStale",
+        "issues",
+        "pulls"
+      ],
+      "old": true,
+      "candidate": false
+    },
+    {
+      "kept": [
+        "daysUntilClose",
+        "daysUntilStale",
+        "issues",
+        "pulls"
+      ],
+      "old": true,
+      "candidate": false
+    },
+    {
+      "kept": [
+        "exemptLabels",
+        "issues",
+        "pulls"
+      ],
+      "old": true,
+      "candidate": false
+    },
+    {
+      "kept": [
+        "daysUntilClose",
+        "exemptLabels",
+        "issues",
+        "pulls"
+      ],
+      "old": true,
+      "candidate": false
+    },
+    {
+      "kept": [
+        "daysUntilStale",
+        "exemptLabels",
+        "issues",
+        "pulls"
+      ],
+      "old": true,
+      "candidate": false
+    },
+    {
+      "kept": [
+        "daysUntilClose",
+        "daysUntilStale",
+        "exemptLabels",
+        "issues",
+        "pulls"
+      ],
+      "old": true,
+      "candidate": false
+    },
+    {
+      "kept": [
+        "staleLabel"
+      ],
+      "old": true,
+      "candidate": true
+    },
+    {
+      "kept": [
+        "daysUntilClose",
+        "staleLabel"
+      ],
+      "old": true,
+      "candidate": true
+    },
+    {
+      "kept": [
+        "daysUntilStale",
+        "staleLabel"
+      ],
+      "old": true,
+      "candidate": true
+    },
+    {
+      "kept": [
+        "daysUntilClose",
+        "daysUntilStale",
+        "staleLabel"
+      ],
+      "old": true,
+      "candidate": true
+    },
+    {
+      "kept": [
+        "exemptLabels",
+        "staleLabel"
+      ],
+      "old": true,
+      "candidate": true
+    },
+    {
+      "kept": [
+        "daysUntilClose",
+        "exemptLabels",
+        "staleLabel"
+      ],
+      "old": true,
+      "candidate": true
+    },
+    {
+      "kept": [
+        "daysUntilStale",
+        "exemptLabels",
+        "staleLabel"
+      ],
+      "old": true,
+      "candidate": true
+    },
+    {
+      "kept": [
+        "daysUntilClose",
+        "daysUntilStale",
+        "exemptLabels",
+        "staleLabel"
+      ],
+      "old": true,
+      "candidate": true
+    },
+    {
+      "kept": [
+        "issues",
+        "staleLabel"
+      ],
+      "old": true,
+      "candidate": false
+    },
+    {
+      "kept": [
+        "daysUntilClose",
+        "issues",
+        "staleLabel"
+      ],
+      "old": true,
+      "candidate": false
+    },
+    {
+      "kept": [
+        "daysUntilStale",
+        "issues",
+        "staleLabel"
+      ],
+      "old": true,
+      "candidate": false
+    },
+    {
+      "kept": [
+        "daysUntilClose",
+        "daysUntilStale",
+        "issues",
+        "staleLabel"
+      ],
+      "old": true,
+      "candidate": false
+    },
+    {
+      "kept": [
+        "exemptLabels",
+        "issues",
+        "staleLabel"
+      ],
+      "old": true,
+      "candidate": false
+    },
+    {
+      "kept": [
+        "daysUntilClose",
+        "exemptLabels",
+        "issues",
+        "staleLabel"
+      ],
+      "old": true,
+      "candidate": false
+    },
+    {
+      "kept": [
+        "daysUntilStale",
+        "exemptLabels",
+        "issues",
+        "staleLabel"
+      ],
+      "old": true,
+      "candidate": false
+    },
+    {
+      "kept": [
+        "daysUntilClose",
+        "daysUntilStale",
+        "exemptLabels",
+        "issues",
+        "staleLabel"
+      ],
+      "old": true,
+      "candidate": false
+    },
+    {
+      "kept": [
+        "pulls",
+        "staleLabel"
+      ],
+      "old": true,
+      "candidate": true
+    },
+    {
+      "kept": [
+        "daysUntilClose",
+        "pulls",
+        "staleLabel"
+      ],
+      "old": true,
+      "candidate": true
+    },
+    {
+      "kept": [
+        "daysUntilStale",
+        "pulls",
+        "staleLabel"
+      ],
+      "old": true,
+      "candidate": true
+    },
+    {
+      "kept": [
+        "daysUntilClose",
+        "daysUntilStale",
+        "pulls",
+        "staleLabel"
+      ],
+      "old": true,
+      "candidate": true
+    },
+    {
+      "kept": [
+        "exemptLabels",
+        "pulls",
+        "staleLabel"
+      ],
+      "old": true,
+      "candidate": true
+    },
+    {
+      "kept": [
+        "daysUntilClose",
+        "exemptLabels",
+        "pulls",
+        "staleLabel"
+      ],
+      "old": true,
+      "candidate": true
+    },
+    {
+      "kept": [
+        "daysUntilStale",
+        "exemptLabels",
+        "pulls",
+        "staleLabel"
+      ],
+      "old": true,
+      "candidate": true
+    },
+    {
+      "kept": [
+        "daysUntilClose",
+        "daysUntilStale",
+        "exemptLabels",
+        "pulls",
+        "staleLabel"
+      ],
+      "old": true,
+      "candidate": true
+    },
+    {
+      "kept": [
+        "issues",
+        "pulls",
+        "staleLabel"
+      ],
+      "old": true,
+      "candidate": false
+    },
+    {
+      "kept": [
+        "daysUntilClose",
+        "issues",
+        "pulls",
+        "staleLabel"
+      ],
+      "old": true,
+      "candidate": false
+    },
+    {
+      "kept": [
+        "daysUntilStale",
+        "issues",
+        "pulls",
+        "staleLabel"
+      ],
+      "old": true,
+      "candidate": false
+    },
+    {
+      "kept": [
+        "daysUntilClose",
+        "daysUntilStale",
+        "issues",
+        "pulls",
+        "staleLabel"
+      ],
+      "old": true,
+      "candidate": false
+    },
+    {
+      "kept": [
+        "exemptLabels",
+        "issues",
+        "pulls",
+        "staleLabel"
+      ],
+      "old": true,
+      "candidate": false
+    },
+    {
+      "kept": [
+        "daysUntilClose",
+        "exemptLabels",
+        "issues",
+        "pulls",
+        "staleLabel"
+      ],
+      "old": true,
+      "candidate": false
+    },
+    {
+      "kept": [
+        "daysUntilStale",
+        "exemptLabels",
+        "issues",
+        "pulls",
+        "staleLabel"
+      ],
+      "old": true,
+      "candidate": false
+    },
+    {
+      "kept": [
+        "daysUntilClose",
+        "daysUntilStale",
+        "exemptLabels",
+        "issues",
+        "pulls",
+        "staleLabel"
+      ],
+      "old": true,
+      "candidate": false
+    }
+  ]
+}

@@ -3,13 +3,14 @@ import assert from 'node:assert/strict';
 import { join } from 'node:path';
 import { mkdtempSync, mkdirSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
-import { writeAtomic } from '../src/files.mjs';
+import { digest, writeAtomic } from '../src/files.mjs';
 import { plan } from '../src/corpus.mjs';
 import { readSchema,examplesFor } from '../src/fixtures.mjs';
 import { baseline,priority } from '../src/matrix.mjs';
 import { options } from '../src/edits.mjs';
 import { adviser,trial } from '../src/adviser.mjs';
 import { requestRepair } from '../src/dispatch.mjs';
+import { aggregate } from '../src/report.mjs';
 
 function tmp(t) {
   const root = mkdtempSync(join(tmpdir(),'ferry-src-'));
@@ -79,6 +80,58 @@ test('a scoped repair is recompiled, tested and cached as evidence only', t => {
   assert.equal(trial(matrix,{ remove:[] },follow).outcome,'withheld');
   assert.equal(matrix.report.candidate.properties.foo.maxItems,1);
   assert.equal(requestRepair(join(root,'missing-binary'),'diagnostic'),null);
+});
+
+function limitExample() {
+  const schema = {
+    definitions:{ n:{ type:'number' } }, $ref:'#/definitions/n', minimum:0, maximum:10
+  };
+  const examples = [11,1].map((value, index) => ({ name: String(value), index, value, expected:true }));
+  return baseline({ schema, examples, rows:examples });
+}
+
+test('a disk hit reuses the proposed edit and measures the new follow-up', t => {
+  const matrix = limitExample();
+  const task = { id:'range', verdict:matrix.verdict, primary:[11,1], extra:[], omitted:0 };
+  for (const values of [[13,-1],[-1,13]]) {
+    const root = tmp(t);
+    let calls = 0;
+    const ask = () => {
+      calls++;
+      return JSON.stringify({ remove:['/maximum'], why:'controlled edit' });
+    };
+    const entries = values.map((value, i) => {
+      const run = adviser({root, id:task.id, binary:'fixture', matrix, emit:()=>{}, ask});
+      const row = matrix.report.evaluate({ name:'follow', value });
+      const patch = run({row, value});
+      assert.equal(patch.outcome, value === 13 ? 'matched' : 'withheld');
+      assert.equal(Boolean(patch.cached), i > 0);
+      assert.equal(Object.hasOwn(patch, 'advice'), false);
+      return {patch, rows:[row], verdict:{reasons:[]}, choices:[], sound:false};
+    });
+    assert.equal(calls,1);
+    assert.equal(entries[0].patch.requestHash, entries[1].patch.requestHash);
+    const group = aggregate(task, entries);
+    assert.equal(group.verdict.decision,'hold');
+    assert.deepEqual(group.repairs.map(x => x.outcome), ['withheld']);
+  }
+});
+
+test('a prior rejection stays rejected and an invalid cached edit cannot claim a match', t => {
+  const root = tmp(t);
+  const id = 'range';
+  const matrix = limitExample();
+  const run = adviser({ root, id, matrix, binary:'fixture', emit:()=>{}, ask:()=>assert.fail('unexpected request') });
+  const pair = {value:13, row:matrix.report.evaluate({name:'follow', value:13})};
+  const file = join(root,'advice',digest(id)+'.json');
+  for (const outcome of ['rejected','unavailable']) {
+    writeAtomic(file,{outcome});
+    assert.equal(run(pair).outcome,outcome);
+  }
+  writeAtomic(file,{outcome:'matched'});
+  assert.equal(run(pair).outcome,'invalid');
+  writeAtomic(file,{outcome:'matched',advice:{remove:['/$ref']}});
+  assert.equal(run(pair).outcome,'invalid');
 });
 
 test('group priority promotes disagreements before routine cases', () => {

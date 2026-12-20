@@ -10,7 +10,7 @@ function make(Validator, schema, label, errors) {
       strict: false, ownProperties: true, validateFormats: true, logger: false,
       // A draft-07 reference replaces its siblings. Ajv 8 normally applies both.
       ...(Validator === Ajv ? {ignoreKeywordsWithRef: true} : {}),
-      allErrors: false, loopRequired: 50, loopEnum: 50, inlineRefs: 15
+      allErrors: true, loopRequired: 50, loopEnum: 50, inlineRefs: 15
     });
     addFormats(validator);
     const fn = validator.compile(schema);

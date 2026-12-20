@@ -1,0 +1,91 @@
+{
+  "formatVersion": 1,
+  "source": {
+    "mode": "continuous",
+    "firstStartUTC": "2026-12-19T17:58:35.247Z",
+    "lastEndUTC": "2026-12-20T00:38:35.690Z",
+    "sessionTimerMs": 24000442.211666,
+    "sha256": {
+      "events": "0492271eec8860509b5dbe5994916279d70a5452113f2df8b2b8570117eba38c",
+      "sessions": "8c011b74f12dd4945394a41572c3d2796dbb11f8be5cb477f4c81941272b6eb1",
+      "plan": "d058355b33571cd7f94750d65893654020fcce714c6be11d61e34b5e8343230c",
+      "identity": "b2d9175b8c645541137b595573f508177841b3de2162ba37f856394ecf0d44d6",
+      "artifactIndex": "265c97d5b17f0deac1b370763797e56aec33c73d20cf632589f77e59d05a8779",
+      "planTasks": "1eafaf75cd940ab717393f969279355d2115f46c2b940efacbfce990ebfbbf4a"
+    }
+  },
+  "jobsSHA256": "a84f04329b7335ded3e220023d40d3b8df1532027b36d3bbb2bdc97084c97602",
+  "localResults": 4519,
+  "progressRecords": 180,
+  "firstBeginUTC": "2026-12-19T17:58:35.284Z",
+  "lastCommitUTC": "2026-12-20T00:38:35.685Z",
+  "beginToCommitWindowMs": 24000401,
+  "betweenJobsMs": 93656,
+  "longestBetweenMs": 2312,
+  "unexplainedThresholdMs": 60000,
+  "excludedMs": 0,
+  "maxEventGapMs": 25447,
+  "continuousEvidenceMs": 24000401,
+  "atLeast21600s": true,
+  "insideJobWindowsMs": 23906745,
+  "jobWindowsAtLeast21600s": true,
+  "counts": {
+    "attempts": 4519,
+    "checkpoints": 31633,
+    "probes": 9038,
+    "httpStarts": 9038,
+    "http2xx": 9038,
+    "adviceCalls": 4,
+    "httpWaitMs": 22858805,
+    "adviceWaitMs": 41681,
+    "fallbackProbes": 393,
+    "driftRows": 17,
+    "nonComparableRows": 60,
+    "unexplainedMs": 0
+  },
+  "hourlyFromFirstBegin": [
+    {
+      "fromUTC": "2026-12-19T17:58:35.284Z",
+      "started": 1051,
+      "committed": 1050,
+      "progress": 42
+    },
+    {
+      "fromUTC": "2026-12-19T18:58:35.284Z",
+      "started": 1011,
+      "committed": 1011,
+      "progress": 40
+    },
+    {
+      "fromUTC": "2026-12-19T19:58:35.284Z",
+      "started": 823,
+      "committed": 823,
+      "progress": 33
+    },
+    {
+      "fromUTC": "2026-12-19T20:58:35.284Z",
+      "started": 423,
+      "committed": 423,
+      "progress": 17
+    },
+    {
+      "fromUTC": "2026-12-19T21:58:35.284Z",
+      "started": 500,
+      "committed": 500,
+      "progress": 20
+    },
+    {
+      "fromUTC": "2026-12-19T22:58:35.284Z",
+      "started": 438,
+      "committed": 438,
+      "progress": 17
+    },
+    {
+      "fromUTC": "2026-12-19T23:58:35.284Z",
+      "started": 273,
+      "committed": 274,
+      "progress": 11
+    }
+  ],
+  "scope": "Local timestamps, HTTP headers and result files. No CPU, process, Git or server attestation."
+}

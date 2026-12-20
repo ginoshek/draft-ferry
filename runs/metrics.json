@@ -1,0 +1,218 @@
+{
+  "assignment": {
+    "advice": [
+      {
+        "distinct": 28,
+        "id": "store/minecraft-recipe",
+        "post": 0,
+        "pretreatment": 2,
+        "recorded": "matched",
+        "regressions": 0,
+        "replay": "matched",
+        "samples": 28,
+        "seenJobs": 10,
+        "untested": 0
+      },
+      {
+        "distinct": 14,
+        "id": "conformance/ref-legacy.json#3",
+        "post": 0,
+        "pretreatment": 2,
+        "recorded": "matched",
+        "regressions": 0,
+        "replay": "matched",
+        "samples": 28,
+        "seenJobs": 7,
+        "untested": 0
+      },
+      {
+        "distinct": 130,
+        "id": "store/stale",
+        "post": 0,
+        "pretreatment": 3,
+        "recorded": "matched",
+        "regressions": 0,
+        "replay": "matched",
+        "samples": 145,
+        "seenJobs": 53,
+        "untested": 0
+      },
+      {
+        "id": "store/webextension",
+        "recorded": "rejected",
+        "seenJobs": 610
+      }
+    ],
+    "all": {
+      "diff": 16,
+      "distinct": 9836,
+      "harm": 0,
+      "invalidLabel": 3,
+      "naiveError": 1262,
+      "naiveFlip": 16,
+      "naiveSafe": 8558,
+      "restoredAfterCompileError": 1216,
+      "restoredAfterFlip": 0,
+      "rows": 13557,
+      "unavailable": 46
+    },
+    "beyond": {
+      "diff": 5,
+      "distinct": 2376,
+      "harm": 0,
+      "invalidLabel": 0,
+      "naiveError": 380,
+      "naiveFlip": 5,
+      "naiveSafe": 1991,
+      "restoredAfterCompileError": 355,
+      "restoredAfterFlip": 0,
+      "rows": 2891,
+      "unavailable": 25
+    },
+    "fallback": 393,
+    "groups": 701,
+    "naiveProblemGroups": 45,
+    "planned": 701,
+    "primary": {
+      "diff": 1,
+      "distinct": 3043,
+      "harm": 0,
+      "invalidLabel": 3,
+      "naiveError": 240,
+      "naiveFlip": 1,
+      "naiveSafe": 2802,
+      "restoredAfterCompileError": 238,
+      "restoredAfterFlip": 0,
+      "rows": 3043,
+      "unavailable": 2
+    },
+    "progressive": 1951,
+    "restoredGroups": 39,
+    "selections": 9038,
+    "total": 4519
+  },
+  "build": {
+    "cancelled": 1,
+    "completed": 56,
+    "incomplete": 1,
+    "invocations": 58,
+    "matched_drafts": 45,
+    "other_completions": 11
+  },
+  "controllerControl": {
+    "alternative": {
+      "candidateDisagrees": 2,
+      "candidateErrors": 2,
+      "disagrees": 1,
+      "drift": 1,
+      "errors": 0
+    },
+    "groups": 701,
+    "labels": 3043,
+    "original": {
+      "candidateDisagrees": 4,
+      "candidateErrors": 2,
+      "disagrees": 3,
+      "drift": 1,
+      "errors": 0
+    }
+  },
+  "groupStatus": {
+    "complete": 153,
+    "partial": 548
+  },
+  "jobsByVerdict": {
+    "hold": 1255,
+    "review": 1358,
+    "sample": 1906
+  },
+  "localRecovery": {
+    "restore_event": 698,
+    "result_commit": 1486
+  },
+  "overview": {
+    "preflightConflict": 3,
+    "preflightDrift": 11,
+    "preflightError": 26
+  },
+  "pairedAdvisoryControl": [
+    false,
+    true,
+    true,
+    true
+  ],
+  "priorityCounts": [
+    680,
+    46,
+    20,
+    1190,
+    345,
+    2238
+  ],
+  "refExample": {
+    "group": {
+      "action": "withheld",
+      "completed": 7,
+      "omitted": 0,
+      "planned": 7,
+      "reason": "hold",
+      "status": "complete"
+    },
+    "hash": "43f7b37de20e45cd5a8d6052d0f6ae625b668040032fe19b82c3770ee4331672",
+    "result": {
+      "candidate": false,
+      "expected": true,
+      "naive": false,
+      "old": true
+    }
+  },
+  "release": {
+    "byReason": {
+      "gate": 121,
+      "hold": 10,
+      "incomplete": 548,
+      "sample": 22
+    },
+    "gate": false,
+    "held": 701,
+    "proposals": 0,
+    "reason": "blocked",
+    "reportHash": "a7b410beaada3df9cec9e7e3a69a7ee5e6ff903dd4cc99e747c519bb8d70efa6",
+    "stage": "final"
+  },
+  "testedCommit": "24b67cb0e7b16574eac9c3d1779b8870f0f874f8",
+  "timing": {
+    "checkpointEvents": 31633,
+    "elapsed": 24000401,
+    "excluded": 0,
+    "first": "2026-12-19T17:58:35.284Z",
+    "inside": 23906.745,
+    "last": "2026-12-20T00:38:35.685Z",
+    "logSHA256": "a84f04329b7335ded3e220023d40d3b8df1532027b36d3bbb2bdc97084c97602",
+    "maxGapMs": 25447,
+    "phases": {
+      "extra": 1476,
+      "primary": 3043
+    },
+    "requests": 9038,
+    "secondsVerified": 24000.401,
+    "slots": [
+      536,
+      514,
+      486,
+      525,
+      487,
+      336,
+      243,
+      180,
+      302,
+      198,
+      228,
+      210,
+      205,
+      69
+    ],
+    "verifiedFinalCheckpoints": 4519,
+    "verifiedResults": 4519
+  }
+}

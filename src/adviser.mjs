@@ -29,11 +29,29 @@ function attempt(matrix, available, witness, follow, ask) {
   const advice = parseAdvice(raw, available);
   const evidence = { requestHash: digest(prompt), responseHash: digest(raw ?? '') };
   if (!advice) return { ...evidence, outcome: raw ? 'rejected' : 'unavailable' };
+  const result = measure(matrix, advice, follow);
+  return { ...evidence, advice, ...result };
+}
+
+function measure(matrix, advice, follow) {
   try {
-    return { ...evidence, advice, ...trial(matrix, advice, follow) };
+    return trial(matrix, advice, follow);
   } catch {
-    return { ...evidence, outcome: 'invalid' };
+    return { outcome: 'invalid' };
   }
+}
+
+// Reuse the proposed edit. A different follow-up needs a fresh verdict.
+function reuse(matrix, available, prior, follow) {
+  const { requestHash, responseHash } = prior;
+  const evidence = { requestHash, responseHash, cached: true };
+  if (!prior.advice) {
+    const terminal = ['unavailable', 'rejected'].includes(prior.outcome);
+    return { ...evidence, outcome: terminal ? prior.outcome : 'invalid' };
+  }
+  const advice = parseAdvice(JSON.stringify(prior.advice), available);
+  if (!advice) return { ...evidence, outcome: 'invalid' };
+  return { ...evidence, ...measure(matrix, advice, follow) };
 }
 
 // An idea for the reviewer only. Neither an accepted answer nor a filesystem patch.
@@ -42,10 +60,10 @@ export function adviser({ root, id, binary, matrix, emit, ask = prompt => reques
   return follow => {
     const witness = matrix.rows.find(drift) ?? (drift(follow.row) ? follow.row : null);
     if (!binary || !witness) return null;
-    const prior = load(file);
-    if (prior) return { outcome: prior.outcome, cached: true };
     const available = options(matrix.report.candidate, matrix.flags);
     if (!available.length) return null;
+    const prior = load(file);
+    if (prior) return reuse(matrix, available, prior, follow);
     emit({ kind: 'tirion.start', options: available.length });
     const reply = attempt(matrix, available, witness, follow, ask);
     writeAtomic(file, reply);
